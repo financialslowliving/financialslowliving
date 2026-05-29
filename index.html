@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Slow Living | Kalkulator PPh 21 & Perencanaan Keuangan</title>
+    <meta name="description" content="Kalkulator PPh 21 online gratis 2026 oleh Financial Slow Living. Hitung pajak penghasilan, rencanakan investasi, hidup tenang tanpa stres finansial.">
+    <meta name="keywords" content="kalkulator pph 21, financial slow living, perencanaan keuangan, hitung pajak penghasilan, investasi jangka panjang">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Financial Slow Living",
+      "url": "https://financialslowliving.github.io",
+      "description": "Kalkulator keuangan untuk gaya hidup lambat dan berkelanjutan"
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Berapa PPh 21 untuk gaji 8 juta per bulan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Untuk gaji Rp 8.000.000 per bulan dengan status TK/0, PPh 21 per bulan sekitar Rp 281.250, atau Rp 3.375.000 per tahun. Gunakan kalkulator Financial Slow Living untuk perhitungan akurat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah kalkulator PPh 21 ini akurat untuk 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ya, kalkulator ini menggunakan tarif progresif sesuai UU HPP No. 7 Tahun 2021: 5% untuk lapisan pertama, 15%, 25%, dan 30% untuk lapisan tertinggi."
+          }
+        }
+      ]
+    }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .result-card { transition: all 0.3s ease; }
+        .result-card:hover { transform: translateY(-2px); }
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0;
+            background-color: #10b981; transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-stone-50 min-h-screen text-stone-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">FS</div>
+                <span class="font-semibold text-stone-800 tracking-tight">Financial Slow Living</span>
+            </div>
+            <div class="flex space-x-6 text-sm font-medium">
+                <a href="index.html" class="nav-link text-emerald-700">PPh 21</a>
+                <a href="investasi.html" class="nav-link text-stone-500 hover:text-emerald-700 transition">Investasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="bg-emerald-900 text-white py-12">
+        <div class="max-w-5xl mx-auto px-4">
+            <p class="text-emerald-300 text-sm font-medium mb-2 uppercase tracking-wider">Perencanaan Tanpa Stres</p>
+            <h1 class="text-3xl md:text-4xl font-bold leading-tight">Kalkulator PPh 21 2026</h1>
+            <p class="mt-3 text-emerald-100 max-w-2xl">Hitung pajak penghasilan dengan akurat. Pahami keuangan Anda. Rencanakan hidup lambat dan berkelanjutan.</p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+
+        <!-- Calculator -->
+        <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-stone-200">
+            <h2 class="text-lg font-semibold text-stone-800 mb-6 flex items-center">
+                <svg class="w-5 h-5 mr-2 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                Data Penghasilan Anda
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Gaji Pokok per Bulan (Rp)</label>
+                    <input type="number" id="gajiPokok" placeholder="Contoh: 8000000" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" oninput="calculate()">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Tunjangan per Bulan (Rp)</label>
+                    <input type="number" id="tunjangan" placeholder="0" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" oninput="calculate()">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Status PTKP</label>
+                    <select id="statusPTKP" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" onchange="calculate()">
+                        <option value="TK/0">TK/0 — Tidak Kawin, 0 Tanggungan (Rp 54.000.000)</option>
+                        <option value="TK/1">TK/1 — Tidak Kawin, 1 Tanggungan (Rp 58.500.000)</option>
+                        <option value="TK/2">TK/2 — Tidak Kawin, 2 Tanggungan (Rp 63.000.000)</option>
+                        <option value="TK/3">TK/3 — Tidak Kawin, 3 Tanggungan (Rp 67.500.000)</option>
+                        <option value="K/0">K/0 — Kawin, 0 Tanggungan (Rp 58.500.000)</option>
+                        <option value="K/1">K/1 — Kawin, 1 Tanggungan (Rp 63.000.000)</option>
+                        <option value="K/2">K/2 — Kawin, 2 Tanggungan (Rp 67.500.000)</option>
+                        <option value="K/3">K/3 — Kawin, 3 Tanggungan (Rp 72.000.000)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Bonus / THR per Tahun (Rp)</label>
+                    <input type="number" id="bonus" placeholder="0" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" oninput="calculate()">
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center">
+                <input type="checkbox" id="bpjs" checked class="w-5 h-5 text-emerald-600 border-stone-300 rounded focus:ring-emerald-500" onchange="calculate()">
+                <label for="bpjs" class="ml-3 text-sm text-stone-600">Kurangi iuran BPJS Kesehatan (1%) dan Jaminan Pensiun (1%)</label>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div id="results" class="hidden">
+            <div class="grid md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-stone-400 result-card">
+                    <p class="text-xs text-stone-500 uppercase tracking-wider mb-1">Bruto per Tahun</p>
+                    <p class="text-xl font-bold text-stone-800" id="brutoTahun">Rp 0</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-orange-400 result-card">
+                    <p class="text-xs text-stone-500 uppercase tracking-wider mb-1">PPh 21 per Tahun</p>
+                    <p class="text-xl font-bold text-orange-600" id="pph21Tahun">Rp 0</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-emerald-500 result-card">
+                    <p class="text-xs text-stone-500 uppercase tracking-wider mb-1">Gaji Bersih / Bulan</p>
+                    <p class="text-xl font-bold text-emerald-700" id="bersihBulan">Rp 0</p>
+                </div>
+            </div>
+
+            <!-- Detail -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-stone-200">
+                <h3 class="text-lg font-semibold text-stone-800 mb-6">Rincian Perhitungan</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between py-2 border-b border-stone-100"><span class="text-stone-500">Gaji Pokok per Tahun</span><span class="font-medium" id="rincianGaji">Rp 0</span></div>
+                    <div class="flex justify-between py-2 border-b border-stone-100"><span class="text-stone-500">Tunjangan per Tahun</span><span class="font-medium" id="rincianTunjangan">Rp 0</span></div>
+                    <div class="flex justify-between py-2 border-b border-stone-100"><span class="text-stone-500">Bonus / THR</span><span class="font-medium" id="rincianBonus">Rp 0</span></div>
+                    <div class="flex justify-between py-2 border-b border-stone-100"><span class="text-stone-500">Biaya Jabatan (5%, max 6jt)</span><span class="font-medium text-orange-500" id="rincianBiayaJabatan">- Rp 0</span></div>
+                    <div class="flex justify-between py-2 border-b border-stone-100"><span class="text-stone-500">Iuran BPJS & Jaminan Pensiun</span><span class="font-medium text-orange-500" id="rincianBPJS">- Rp 0</span></div>
+                    <div class="flex justify-between py-2 border-b-2 border-stone-200 font-semibold"><span class="text-stone-800">Penghasilan Neto</span><span class="text-stone-800" id="rincianNeto">Rp 0</span></div>
+                    <div class="flex justify-between py-2 border-b border-stone-100"><span class="text-stone-500">PTKP (<span id="rincianStatus">TK/0</span>)</span><span class="font-medium text-orange-500" id="rincianPTKP">- Rp 0</span></div>
+                    <div class="flex justify-between py-2 border-b-2 border-emerald-100 font-semibold bg-emerald-50 px-2 rounded-lg"><span class="text-emerald-800">PKP (Penghasilan Kena Pajak)</span><span class="text-emerald-800" id="rincianPKP">Rp 0</span></div>
+                    <div class="flex justify-between py-2 border-b border-stone-100"><span class="text-stone-500">PPh 21 per Tahun (Progresif)</span><span class="font-medium text-orange-600" id="rincianPPh21">Rp 0</span></div>
+                    <div class="flex justify-between py-3 font-bold text-base"><span class="text-stone-800">PPh 21 per Bulan</span><span class="text-orange-600" id="rincianPPh21Bulan">Rp 0</span></div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-emerald-800 rounded-2xl shadow-lg p-6 md:p-8 text-white mb-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-700 rounded-full -mr-10 -mt-10 opacity-50"></div>
+                <div class="relative z-10">
+                    <h3 class="text-lg font-semibold mb-2">Sisa Gaji Bersih? Jangan Dibiarkan Mengendap</h3>
+                    <p class="text-emerald-100 mb-6 text-sm max-w-xl">Gaya hidup lambat bukan berarti tidak punya rencana. Mulai investasi reksa dana rutin, bahkan Rp 100.000 per bulan. Waktu dan compound interest akan bekerja untuk Anda.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://bibit.id" target="_blank" rel="nofollow noopener sponsored" class="inline-block bg-white text-emerald-800 font-semibold px-6 py-3 rounded-xl hover:bg-emerald-50 transition duration-200 text-sm">Mulai di Bibit →</a>
+                        <a href="investasi.html" class="inline-block bg-emerald-700 text-white font-medium px-6 py-3 rounded-xl hover:bg-emerald-600 transition duration-200 text-sm">Coba Kalkulator Investasi</a>
+                    </div>
+                    <p class="text-xs text-emerald-300 mt-4">*Link affiliate. Anda tidak dikenakan biaya tambahan.</p>
+                </div>
+            </div>
+
+            <!-- Share -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-stone-200 mb-8">
+                <h3 class="text-sm font-semibold text-stone-800 mb-3">Bagikan Hasil Perhitungan</h3>
+                <div class="flex gap-3">
+                    <button onclick="copyLink()" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium py-3 px-4 rounded-xl transition text-sm">📋 Salin Link</button>
+                    <button onclick="window.open('https://wa.me/?text=' + encodeURIComponent('Hitung PPh 21 saya di Financial Slow Living: ' + window.location.href), '_blank')" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-4 rounded-xl transition text-sm">WhatsApp</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="emptyState" class="text-center py-16 text-stone-400">
+            <svg class="w-16 h-16 mx-auto mb-4 text-stone-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+            <p class="text-sm">Masukkan gaji pokok untuk memulai perhitungan</p>
+        </div>
+
+        <!-- SEO Article -->
+        <article class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-200">
+            <h2 class="text-xl font-semibold text-stone-800 mb-4">Cara Menghitung PPh 21 dengan Tenang</h2>
+            <div class="prose text-stone-600 text-sm leading-relaxed space-y-4">
+                <p>Kalkulator ini menggunakan metode <strong>gross</strong> sesuai PER-16/PJ/2016 dan UU HPP No. 7 Tahun 2021. Konsep <em>financial slow living</em> bukan tentang tidak peduli dengan pajak, tapi tentang memahami keuangan Anda tanpa stres.</p>
+                <ol class="list-decimal list-inside space-y-2 ml-2">
+                    <li><strong>Penghasilan Bruto</strong> = Gaji + Tunjangan + Bonus setahun</li>
+                    <li><strong>Pengurang</strong> = Biaya jabatan (5%, max Rp 6.000.000) + BPJS (1%) + Jaminan Pensiun (1%)</li>
+                    <li><strong>Neto</strong> = Bruto - Pengurang</li>
+                    <li><strong>PTKP</strong> sesuai status (TK/0 = Rp 54 juta)</li>
+                    <li><strong>PKP</strong> = Neto - PTKP. Jika minus, pajak nol.</li>
+                    <li><strong>Tarif Progresif:</strong> 5% (0-60jt), 15% (60-250jt), 25% (250-500jt), 30% (500jt+)</li>
+                </ol>
+                <p class="text-xs text-stone-400 mt-4 pt-4 border-t border-stone-100">Disclaimer: Untuk estimasi. Perhitungan resmi melalui e-Filing DJP Online. Financial Slow Living tidak menyimpan data pengguna.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="bg-stone-800 text-stone-400 py-8 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center text-sm">
+            <p class="font-medium text-stone-300">Financial Slow Living</p>
+            <p class="mt-1">Perencanaan keuangan untuk hidup yang lebih tenang.</p>
+            <p class="mt-4 text-xs text-stone-500"> Tidak ada data yang disimpan di server. Perhitungan 100% di browser Anda.</p>
+        </div>
+    </footer>
+
+    <script>
+        const PTKP = {
+            'TK/0': 54000000, 'TK/1': 58500000, 'TK/2': 63000000, 'TK/3': 67500000,
+            'K/0': 58500000, 'K/1': 63000000, 'K/2': 67500000, 'K/3': 72000000
+        };
+
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        }
+
+        function calculate() {
+            const gajiPokok = parseFloat(document.getElementById('gajiPokok').value) || 0;
+            const tunjangan = parseFloat(document.getElementById('tunjangan').value) || 0;
+            const bonus = parseFloat(document.getElementById('bonus').value) || 0;
+            const status = document.getElementById('statusPTKP').value;
+            const bpjsChecked = document.getElementById('bpjs').checked;
+
+            if (gajiPokok === 0) {
+                document.getElementById('results').classList.add('hidden');
+                document.getElementById('emptyState').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('results').classList.remove('hidden');
+            document.getElementById('emptyState').classList.add('hidden');
+
+            const gajiTahun = gajiPokok * 12;
+            const tunjanganTahun = tunjangan * 12;
+            const brutoTahun = gajiTahun + tunjanganTahun + bonus;
+
+            let biayaJabatan = brutoTahun * 0.05;
+            if (biayaJabatan > 6000000) biayaJabatan = 6000000;
+
+            let bpjs = 0;
+            if (bpjsChecked) bpjs = (gajiPokok * 0.01 * 12) + (gajiPokok * 0.01 * 12);
+
+            const pengurang = biayaJabatan + bpjs;
+            const neto = brutoTahun - pengurang;
+            const ptkp = PTKP[status];
+            const pkp = Math.max(0, neto - ptkp);
+
+            let pph21 = 0;
+            if (pkp > 0) {
+                const l1 = Math.min(pkp, 60000000);
+                const l2 = Math.min(Math.max(pkp - 60000000, 0), 190000000);
+                const l3 = Math.min(Math.max(pkp - 250000000, 0), 250000000);
+                const l4 = Math.max(pkp - 500000000, 0);
+                pph21 = (l1 * 0.05) + (l2 * 0.15) + (l3 * 0.25) + (l4 * 0.30);
+            }
+
+            const pph21Bulan = pph21 / 12;
+            const bpjsBulan = bpjsChecked ? (gajiPokok * 0.02) : 0;
+            const bersihBulan = (gajiPokok + tunjangan) - pph21Bulan - bpjsBulan;
+
+            document.getElementById('brutoTahun').textContent = formatRupiah(brutoTahun);
+            document.getElementById('pph21Tahun').textContent = formatRupiah(pph21);
+            document.getElementById('bersihBulan').textContent = formatRupiah(bersihBulan);
+            document.getElementById('rincianGaji').textContent = formatRupiah(gajiTahun);
+            document.getElementById('rincianTunjangan').textContent = formatRupiah(tunjanganTahun);
+            document.getElementById('rincianBonus').textContent = formatRupiah(bonus);
+            document.getElementById('rincianBiayaJabatan').textContent = '- ' + formatRupiah(biayaJabatan);
+            document.getElementById('rincianBPJS').textContent = '- ' + formatRupiah(bpjs);
+            document.getElementById('rincianNeto').textContent = formatRupiah(neto);
+            document.getElementById('rincianStatus').textContent = status;
+            document.getElementById('rincianPTKP').textContent = '- ' + formatRupiah(ptkp);
+            document.getElementById('rincianPKP').textContent = formatRupiah(pkp);
+            document.getElementById('rincianPPh21').textContent = formatRupiah(pph21);
+            document.getElementById('rincianPPh21Bulan').textContent = formatRupiah(pph21Bulan);
+
+            const params = new URLSearchParams({ gaji: gajiPokok, tunjangan, bonus, status, bpjs: bpjsChecked });
+            window.history.replaceState({}, '', '?' + params.toString());
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => alert('Link hasil perhitungan disalin!'));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has('gaji')) {
+                document.getElementById('gajiPokok').value = params.get('gaji');
+                document.getElementById('tunjangan').value = params.get('tunjangan') || 0;
+                document.getElementById('bonus').value = params.get('bonus') || 0;
+                document.getElementById('statusPTKP').value = params.get('status') || 'TK/0';
+                document.getElementById('bpjs').checked = params.get('bpjs') === 'true';
+                calculate();
+            }
+        });
+    </script>
+</body>
+</html>

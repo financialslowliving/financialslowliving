@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Investasi Compound | Financial Slow Living</title>
+    <meta name="description" content="Kalkulator bunga bercompound dan FIRE. Rencanakan kebebasan finansial dengan investasi rutin. Slow and steady wins the race.">
+    <meta name="keywords" content="kalkulator investasi, compound interest indonesia, fire calculator, financial slow living, reksa dana rutin">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Berapa hasil investasi Rp 1 juta per bulan selama 10 tahun?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dengan asumsi return 10% per tahun, investasi Rp 1 juta per bulan selama 10 tahun akan menghasilkan sekitar Rp 206 juta. Modal total Anda hanya Rp 120 juta. Sisanya adalah bunga bercompound."
+        }
+      }]
+    }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #10b981; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-stone-50 min-h-screen text-stone-800">
+
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">FS</div>
+                <span class="font-semibold text-stone-800 tracking-tight">Financial Slow Living</span>
+            </div>
+            <div class="flex space-x-6 text-sm font-medium">
+                <a href="index.html" class="nav-link text-stone-500 hover:text-emerald-700 transition">PPh 21</a>
+                <a href="investasi.html" class="nav-link text-emerald-700">Investasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-emerald-900 text-white py-12">
+        <div class="max-w-5xl mx-auto px-4">
+            <p class="text-emerald-300 text-sm font-medium mb-2 uppercase tracking-wider">The Eighth Wonder of the World</p>
+            <h1 class="text-3xl md:text-4xl font-bold leading-tight">Kalkulator Compound Interest</h1>
+            <p class="mt-3 text-emerald-100 max-w-2xl">Waktu adalah ally terbaik investor. Lihat bagaimana Rp 100.000 per bulan bisa tumbuh menjadi kebebasan finansial.</p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8">
+        
+        <div class="bg-white rounded-2xl shadow-sm p-6 md:p-8 mb-8 border border-stone-200">
+            <h2 class="text-lg font-semibold text-stone-800 mb-6">Rencana Investasi Anda</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Modal Awal (Rp)</label>
+                    <input type="number" id="modalAwal" placeholder="0" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition" oninput="calculateInvest()">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Investasi Rutin per Bulan (Rp)</label>
+                    <input type="number" id="investBulan" placeholder="1000000" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition" oninput="calculateInvest()">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Return per Tahun (%)</label>
+                    <input type="number" id="returnTahun" placeholder="10" step="0.1" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition" oninput="calculateInvest()">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-stone-700 mb-2">Jangka Waktu (Tahun)</label>
+                    <input type="number" id="jangkaTahun" placeholder="10" class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none transition" oninput="calculateInvest()">
+                </div>
+            </div>
+        </div>
+
+        <div id="invResults" class="hidden">
+            <div class="grid md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-stone-400">
+                    <p class="text-xs text-stone-500 uppercase mb-1">Total Modal Anda</p>
+                    <p class="text-xl font-bold text-stone-800" id="totalModal">Rp 0</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-emerald-500">
+                    <p class="text-xs text-stone-500 uppercase mb-1">Total Nilai Akhir</p>
+                    <p class="text-xl font-bold text-emerald-700" id="totalAkhir">Rp 0</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-6 border-l-4 border-amber-400">
+                    <p class="text-xs text-stone-500 uppercase mb-1">Bunga Compound</p>
+                    <p class="text-xl font-bold text-amber-600" id="totalBunga">Rp 0</p>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="bg-white rounded-2xl shadow-sm p-6 border border-stone-200 mb-8">
+                <h3 class="text-sm font-semibold text-stone-800 mb-4">Pertumbuhan Nilai Investasi</h3>
+                <canvas id="growthChart" width="800" height="300" class="w-full h-64"></canvas>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-emerald-800 rounded-2xl shadow-lg p-6 md:p-8 text-white mb-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-700 rounded-full -mr-10 -mt-10 opacity-50"></div>
+                <div class="relative z-10">
+                    <h3 class="text-lg font-semibold mb-2">Mulai Hari Ini, Biarkan Waktu Bekerja</h3>
+                    <p class="text-emerald-100 mb-6 text-sm max-w-xl">Financial slow living bukan tentang kaya instan. Ini tentang konsistensi. Reksadana pasar uang atau campuran bisa jadi titik awal.</p>
+                    <a href="https://bibit.id" target="_blank" rel="nofollow noopener sponsored" class="inline-block bg-white text-emerald-800 font-semibold px-6 py-3 rounded-xl hover:bg-emerald-50 transition text-sm">Buka Akun Bibit →</a>
+                    <p class="text-xs text-emerald-300 mt-3">*Link affiliate. Anda tidak dikenakan biaya tambahan.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="invEmpty" class="text-center py-16 text-stone-400">
+            <svg class="w-16 h-16 mx-auto mb-4 text-stone-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <p class="text-sm">Masukkan nominal investasi untuk melihat keajaiban compound interest</p>
+        </div>
+
+        <article class="bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-stone-200">
+            <h2 class="text-xl font-semibold text-stone-800 mb-4">Mengapa Compound Interest = Slow Living?</h2>
+            <div class="prose text-stone-600 text-sm leading-relaxed space-y-4">
+                <p>Albert Einstein (dikabarkan) menyebut compound interest sebagai "the eighth wonder of the world." Bukan karena ia cepat, tapi karena ia <strong>pasti</strong>.</p>
+                <p>Dengan return 10% per tahun:</p>
+                <ul class="list-disc list-inside ml-2 space-y-1">
+                    <li>Rp 500.000/bulan × 10 tahun = <strong>Rp 103 juta</strong> (modal hanya Rp 60 juta)</li>
+                    <li>Rp 1.000.000/bulan × 15 tahun = <strong>Rp 414 juta</strong> (modal hanya Rp 180 juta)</li>
+                </ul>
+                <p>Ini bukan "get rich quick." Ini adalah <em>get rich slow and certain</em> — inti dari financial slow living.</p>
+                <p class="text-xs text-stone-400 mt-4 pt-4 border-t border-stone-100">Disclaimer: Return 10% adalah asumsi historis pasar saham/reksa dana campuran. Bukan jaminan masa depan.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="bg-stone-800 text-stone-400 py-8 mt-12">
+        <div class="max-w-5xl mx-auto px-4 text-center text-sm">
+            <p class="font-medium text-stone-300">Financial Slow Living</p>
+            <p class="mt-1">Perencanaan keuangan untuk hidup yang lebih tenang.</p>
+        </div>
+    </footer>
+
+    <script>
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        }
+
+        function calculateInvest() {
+            const modalAwal = parseFloat(document.getElementById('modalAwal').value) || 0;
+            const investBulan = parseFloat(document.getElementById('investBulan').value) || 0;
+            const returnTahun = parseFloat(document.getElementById('returnTahun').value) || 0;
+            const jangkaTahun = parseInt(document.getElementById('jangkaTahun').value) || 0;
+
+            if (investBulan === 0 && modalAwal === 0) {
+                document.getElementById('invResults').classList.add('hidden');
+                document.getElementById('invEmpty').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('invResults').classList.remove('hidden');
+            document.getElementById('invEmpty').classList.add('hidden');
+
+            const monthlyRate = returnTahun / 100 / 12;
+            const months = jangkaTahun * 12;
+            let current = modalAwal;
+            const dataPoints = [];
+            const labels = [];
+
+            for (let i = 0; i <= months; i++) {
+                if (i > 0) {
+                    current = current * (1 + monthlyRate) + investBulan;
+                }
+                if (i % 12 === 0) {
+                    dataPoints.push(current);
+                    labels.push('Thn ' + (i/12));
+                }
+            }
+
+            const totalModal = modalAwal + (investBulan * months);
+            const totalAkhir = current;
+            const totalBunga = totalAkhir - totalModal;
+
+            document.getElementById('totalModal').textContent = formatRupiah(totalModal);
+            document.getElementById('totalAkhir').textContent = formatRupiah(totalAkhir);
+            document.getElementById('totalBunga').textContent = formatRupiah(totalBunga);
+
+            drawChart(labels, dataPoints, totalModal);
+        }
+
+        function drawChart(labels, data, totalModal) {
+            const canvas = document.getElementById('growthChart');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const padding = 40;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const maxVal = Math.max(...data);
+            const minVal = 0;
+            const chartH = h - padding * 2;
+            const chartW = w - padding * 2;
+            const barWidth = (chartW / data.length) * 0.6;
+            const gap = (chartW / data.length) * 0.4;
+
+            // Grid
+            ctx.strokeStyle = '#e7e5e4';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = padding + (chartH * i / 4);
+                ctx.beginPath(); ctx.moveTo(padding, y); ctx.lineTo(w - padding, y); ctx.stroke();
+            }
+
+            // Bars
+            data.forEach((val, i) => {
+                const x = padding + gap/2 + i * (barWidth + gap);
+                const barH = (val / maxVal) * chartH;
+                const y = h - padding - barH;
+
+                // Modal portion (stone)
+                const modalH = (totalModal / maxVal) * chartH * (i / (data.length - 1));
+                ctx.fillStyle = '#d6d3d1';
+                ctx.fillRect(x, y + barH - modalH, barWidth, modalH);
+
+                // Growth portion (emerald)
+                ctx.fillStyle = '#10b981';
+                ctx.fillRect(x, y, barWidth, barH - modalH);
+
+                // Label
+                if (i % 2 === 0 || data.length <= 8) {
+                    ctx.fillStyle = '#78716c';
+                    ctx.font = '10px Inter';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(labels[i], x + barWidth/2, h - padding + 15);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
